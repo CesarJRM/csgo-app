@@ -682,15 +682,6 @@ main > h1::after,
   :root {
     font-size: 17px;
   }
-  .site-header__inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    padding: 10px 16px 8px;
-  }
-  .site-header nav {
-    margin-left: -4px;
-  }
   main {
     padding: 32px 16px 72px;
   }
@@ -799,4 +790,99 @@ main > h1::after,
   font-size: 18px;
   line-height: 1.4;
   color: var(--steel-dim);
+}
+/* ---------- Botón de menú (oculto en escritorio) ---------- */
+
+.menu-toggle {
+  display: none;
+}
+
+/* ---------- Header móvil ---------- */
+
+@media (max-width: 960px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    padding: 10px 16px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 48px;
+    height: 44px;
+    padding: 0 8px;
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--stencil);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  /* Las tres barras se convierten en una X al abrir */
+  .menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+  .menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+  .site-header nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin: 8px 0 0;
+    padding-bottom: 8px;
+    gap: 2px;
+    overflow: visible;
+    border-top: 2px solid var(--moss-700);
+  }
+
+  .site-header nav.is-open {
+    display: flex;
+  }
+
+  .site-header nav a {
+    padding: 12px 14px;
+    font-size: 22px;
+  }
+}
+
+/* ---------- Buscador móvil ---------- */
+
+@media (max-width: 720px) {
+  .FilterItem {
+    gap: 10px;
+  }
+
+  /* El campo de búsqueda ocupa toda la fila */
+  .FilterItem input {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  /* Los selectores comparten la fila de abajo */
+  .FilterItem select {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .FilterItem select.filter-rarity {
+    flex: 2 1 0;
+    min-width: 0;
+  }
 }
