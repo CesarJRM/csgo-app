@@ -8,19 +8,25 @@ import Status from '../components/Status'
 const BASE_URL =
   'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en'
 
+// La rareza puede venir como objeto ({ name, color }) o como texto
+const getRarity = (item) =>
+  typeof item.rarity === 'object' ? item.rarity?.name : item.rarity
+
 const CategoryPage = () => {
-  const { type } = useParams()
+  const { type = 'skins' } = useParams()
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [limit, setLimit] = useState(10)
   const [filter, setFilter] = useState('')
+  const [rarity, setRarity] = useState('')
 
   // Se vuelve a ejecutar cada vez que cambia la categoría
   useEffect(() => {
     setLoading(true)
     setError(null)
     setFilter('')
+    setRarity('')
 
     fetch(`${BASE_URL}/${type}.json`)
       .then((res) => {
@@ -28,7 +34,6 @@ const CategoryPage = () => {
         return res.json()
       })
       .then((data) => {
-        console.log(data)
         setItems(data)
         setLoading(false)
       })
@@ -38,8 +43,12 @@ const CategoryPage = () => {
       })
   }, [type])
 
+  // Opciones del filtro: las rarezas que existen en esta categoría
+  const rarities = [...new Set(items.map(getRarity).filter(Boolean))].sort()
+
   const visible = items
     .filter((item) => (item.name || '').toLowerCase().includes(filter.toLowerCase()))
+    .filter((item) => !rarity || getRarity(item) === rarity)
     .slice(0, limit)
 
   return (
@@ -51,6 +60,9 @@ const CategoryPage = () => {
         setFilter={setFilter}
         limit={limit}
         setLimit={setLimit}
+        rarity={rarity}
+        setRarity={setRarity}
+        rarities={rarities}
       />
 
       <Status loading={loading} error={error} />
